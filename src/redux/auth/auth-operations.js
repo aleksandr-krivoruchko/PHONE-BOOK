@@ -3,6 +3,23 @@ import { toast } from 'react-toastify';
 
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
+// Turns a server error into a readable message
+function errorMessage(error, fallback) {
+  const data = error.response?.data;
+  const fields = data?.errors && Object.values(data.errors);
+  if (fields?.length) {
+    const field = fields[0];
+    if (field.path === 'password' && field.kind === 'minlength') {
+      return `Пароль має бути не менше ${field.properties?.minlength ?? 7} символів`;
+    }
+    return field.message;
+  }
+  if (data?.code === 11000 || /duplicate|exist/i.test(data?.message ?? '')) {
+    return 'Користувач з такою поштою вже існує';
+  }
+  return fallback ?? data?.message ?? error.message;
+}
+
 axios.defaults.baseURL = 'https://connections-api.goit.global';
 
 const token = {
@@ -22,8 +39,8 @@ const register = createAsyncThunk(
       token.set(data.token);
       return data;
     } catch (error) {
-      toast.error(`${error.response.data}. Try once more`);
-      return rejectWithValue(error.response);
+      toast.error(errorMessage(error));
+      return rejectWithValue(error.response?.data);
     }
   }
 );
@@ -36,8 +53,12 @@ const logIn = createAsyncThunk(
       token.set(data.token);
       return data;
     } catch (error) {
-      toast.error(`${error.response.statusText}. Try once more`);
-      return rejectWithValue(error.response.statusText);
+      const message =
+        error.response?.status === 400
+          ? 'Невірна пошта або пароль'
+          : errorMessage(error);
+      toast.error(message);
+      return rejectWithValue(message);
     }
   }
 );

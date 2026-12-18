@@ -76,6 +76,8 @@ export function RegisterPage() {
           type="password"
           name="password"
           required
+          minLength={7}
+          placeholder="мінімум 7 символів"
           autoComplete="off"
         />
       </Label>
