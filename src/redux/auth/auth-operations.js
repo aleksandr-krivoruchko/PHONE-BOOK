@@ -62,7 +62,6 @@ const fetchCurrentUser = createAsyncThunk(
     const persistedToken = state.auth.token;
 
     if (persistedToken === null) {
-      toast.error("Error! You don't have a token");
       return thunkAPI.rejectWithValue("Error! You don't have a token");
     }
 
