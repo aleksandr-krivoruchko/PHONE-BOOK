@@ -29,7 +29,7 @@ export const Modal = ({ contact, closeModal }) => {
         <CloseButton type="button" onClick={closeModal}>
           x
         </CloseButton>
-        <ModalForm contact={contact} />
+        <ModalForm contact={contact} onSubmitted={closeModal} />
       </ModalStyle>
     </Overlay>,
 

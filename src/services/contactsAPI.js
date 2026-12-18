@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-axios.defaults.baseURL = 'https://connections-api.herokuapp.com';
+axios.defaults.baseURL = 'https://connections-api.goit.global';
 
 export async function fetchContacts() {
   const response = await axios.get('/contacts');
@@ -13,7 +13,7 @@ export async function addContact(contact) {
 }
 
 export async function updateContact(contactId, newContact) {
-  const response = await axios.put(`/contacts/${contactId}`, newContact);
+  const response = await axios.patch(`/contacts/${contactId}`, newContact);
   return response.data;
 }
 

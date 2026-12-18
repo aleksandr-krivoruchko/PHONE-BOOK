@@ -12,8 +12,9 @@ const items = createReducer([], {
     return [...state, action.payload];
   },
   [updateContact.fulfilled]: (state, action) => {
-    console.log(action.payload);
-    return [...state, action.payload];
+    return state.map(item =>
+      item.id === action.payload.id ? action.payload : item
+    );
   },
   [removeContact.fulfilled]: (state, action) => {
     return state.filter(item => item.id !== action.payload);

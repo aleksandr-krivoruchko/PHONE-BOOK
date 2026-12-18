@@ -4,7 +4,7 @@ import { Btn, FormStyle, Label, Input } from './FormStyle.styled';
 import * as contactsOperations from '../../redux/contacts/contactsOperations';
 import { useDispatch } from 'react-redux';
 
-export function ModalForm({ contact }) {
+export function ModalForm({ contact, onSubmitted }) {
   const [name, setName] = useState(contact.name);
   const [number, setNumber] = useState(contact.number);
   //   const updateContact = useUpdateContact();
@@ -30,8 +30,10 @@ export function ModalForm({ contact }) {
   function handleSubmit(e) {
     e.preventDefault();
 
-    //  updateContact(contact.id, name, number);
-    dispatch(contactsOperations.updateContact({ name, number }));
+    dispatch(
+      contactsOperations.updateContact({ id: contact.id, name, number })
+    );
+    onSubmitted?.();
   }
 
   return (

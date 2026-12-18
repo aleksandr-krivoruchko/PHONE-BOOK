@@ -23,8 +23,6 @@ export const addContact = createAsyncThunk(
   async (contact, { rejectWithValue }) => {
     try {
       const newContact = await contactsAPI.addContact(contact);
-      console.log('in oper', newContact);
-
       return newContact;
     } catch (err) {
       toast(`${err.response.statusText}.Register or log in`);
@@ -35,10 +33,12 @@ export const addContact = createAsyncThunk(
 
 export const updateContact = createAsyncThunk(
   'contacts/updateContact',
-  async (contactId, { rejectWithValue }) => {
+  async ({ id, name, number }, { rejectWithValue }) => {
     try {
-      const updatedContact = await contactsAPI.updateContact(contactId);
-      console.log('in oper', updatedContact);
+      const updatedContact = await contactsAPI.updateContact(id, {
+        name,
+        number,
+      });
 
       return updatedContact;
     } catch (err) {
