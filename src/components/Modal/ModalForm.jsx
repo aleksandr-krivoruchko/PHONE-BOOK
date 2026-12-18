@@ -3,10 +3,11 @@ import { Btn, FormStyle, Label, Input } from './FormStyle.styled';
 // import { useUpdateContact } from '../../redux/contacts/contactsSlice';
 import * as contactsOperations from '../../redux/contacts/contactsOperations';
 import { useDispatch } from 'react-redux';
+import { normalizePhone, phoneInputProps } from '../../services/phone';
 
 export function ModalForm({ contact, onSubmitted }) {
   const [name, setName] = useState(contact.name);
-  const [number, setNumber] = useState(contact.number);
+  const [number, setNumber] = useState(normalizePhone(contact.number));
   //   const updateContact = useUpdateContact();
   const dispatch = useDispatch();
 
@@ -19,7 +20,7 @@ export function ModalForm({ contact, onSubmitted }) {
         break;
 
       case 'number':
-        setNumber(value);
+        setNumber(normalizePhone(value));
         break;
 
       default:
@@ -48,8 +49,9 @@ export function ModalForm({ contact, onSubmitted }) {
         <Input
           value={number}
           onChange={handleChange}
-          type="tel"
+          {...phoneInputProps}
           name="number"
+          required
         />
       </Label>
       <Btn type="submit">Оновити контакт</Btn>

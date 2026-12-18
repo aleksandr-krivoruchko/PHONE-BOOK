@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Btn, FormStyle, Label, Input } from './FormStyle.styled';
 import { useAddContact } from '../../redux/contacts/contactsSlice';
+import { normalizePhone, phoneInputProps } from '../../services/phone';
 
 export function Form() {
   const [name, setName] = useState('');
@@ -16,7 +17,7 @@ export function Form() {
         break;
 
       case 'number':
-        setNumber(value);
+        setNumber(normalizePhone(value));
         break;
 
       default:
@@ -58,10 +59,8 @@ export function Form() {
         <Input
           value={number}
           onChange={handleChange}
-          type="tel"
+          {...phoneInputProps}
           name="number"
-          pattern="\+?\d{1,4}?[-.\s]?\(?\d{1,3}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}"
-          title="Номер телефону має складатися з цифр і може містити пробіли, тире, дужки та починатися з +"
           required
           autoComplete="off"
         />
